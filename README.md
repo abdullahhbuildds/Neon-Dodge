@@ -246,8 +246,8 @@ After changing `www/`, rebuild the web files and/or APK with the commands above.
 
 Built by **Muhammad Abdullah**.
 
-- GitHub: [@your-username](https://github.com/your-username)
-- Email: your-email@example.com
+- GitHub: [@your-username](https://github.com/abdullahhbuildds)
+- Email: abdullahbz8899@gmail.com
 
 <!-- Replace the placeholders above with your real links. -->
 
