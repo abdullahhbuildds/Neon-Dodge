@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070b1a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Neon Dodge - a fast one-finger endless arcade dodger.">
+  <title>Neon Dodge</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="menu">
+  <div id="app">
+    <canvas id="game" aria-label="Neon Dodge playfield"></canvas>
+
+    <!-- Top bar: score, best, sound + pause -->
+    <header id="topbar">
+      <div class="stat" id="statScore">
+        <span class="label">SCORE</span>
+        <strong id="score">0</strong>
+      </div>
+      <div class="stat" id="statBest">
+        <span class="label">BEST</span>
+        <strong id="bestHud">0</strong>
+      </div>
+      <div class="top-actions">
+        <button id="btnMute" class="icon-btn" type="button" aria-label="Toggle sound" title="Sound">
+          <svg class="ico ico-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mute-x" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+        <button id="btnPause" class="icon-btn" type="button" aria-label="Pause" title="Pause">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- In-run HUD: FPS, current shot style + coins collected (shown only while playing) -->
+    <div id="hud" aria-hidden="true">
+      <span class="hud-chip" id="hudFps">60 FPS</span>
+      <span class="hud-chip time" id="hudTimeChip">TIME <b id="hudTime">0:00</b></span>
+      <span class="hud-chip weapon" id="hudWeaponChip" data-weapon="pulse"><i class="shot-ico"></i><b id="hudWeapon">PULSE</b></span>
+      <span class="hud-chip coins" id="hudCoinsChip"><i class="coin-ico"></i><b id="hudCoins">0</b><small id="hudCredits">+0 CR</small></span>
+    </div>
+    <div id="banner" aria-hidden="true"><strong id="bannerTitle"></strong><small id="bannerSub"></small></div>
+
+    <!-- Menu -->
+    <section id="screen-menu" class="overlay active" aria-label="Main menu">
+      <div class="panel">
+        <p class="eyebrow">ENDLESS ARCADE</p>
+        <h1 class="title">NEON<span>DODGE</span></h1>
+        <p class="tagline">Drag to fly. Auto-fire up.<br>Break the red rocks.</p>
+        <button id="btnPlay" class="btn primary" type="button">PLAY</button>
+        <div class="menu-row">
+          <button id="btnStore" class="btn ghost" type="button"><i class="gem"></i>STORE</button>
+          <button id="btnSettings" class="btn ghost" type="button">SETTINGS</button>
+        </div>
+        <p class="best-line">BEST <strong id="bestMenu">0</strong><span class="sep">·</span>TIME <strong id="bestTimeMenu">0:00</strong><span class="sep">·</span>CREDITS <strong id="creditsMenu" class="credit">0</strong></p>
+        <ul class="howto">
+          <li><i class="dot cyan"></i>Drag anywhere to fly - auto-fire goes straight up; line up under rocks</li>
+          <li><i class="dot pink"></i>Rocks show their lives; shot-style pods last 5-7 seconds</li>
+          <li><i class="dot gold"></i>Gold cores add points + credits - rocks drop no coins</li>
+          <li><i class="dot violet"></i>Reach 1:00 for OVERDRIVE; violet capsules give run upgrades</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Game over -->
+    <section id="screen-over" class="overlay" aria-label="Game over">
+      <div class="panel">
+        <p class="eyebrow">RUN COMPLETE</p>
+        <h2 class="title small">SIGNAL<span>LOST</span></h2>
+        <div class="score-row three">
+          <div><span class="label">SCORE</span><strong id="finalScore">0</strong></div>
+          <div><span class="label">TIME</span><strong id="finalTime">0:00</strong></div>
+          <div><span class="label">BEST</span><strong id="bestOver">0</strong></div>
+        </div>
+        <p class="besttime-line">BEST TIME <strong id="bestTimeOver">0:00</strong></p>
+        <p id="newBest" class="newbest hidden">NEW BEST</p>
+        <p class="earned-line">CREDITS <strong id="earnedCredits">+0</strong><span class="sep">·</span>WALLET <strong id="creditsOver" class="credit">0</strong></p>
+        <button id="btnAgain" class="btn primary" type="button">PLAY AGAIN</button>
+        <button id="btnHome" class="btn ghost" type="button">MENU</button>
+      </div>
+    </section>
+
+    <!-- Pause -->
+    <section id="screen-pause" class="overlay" aria-label="Paused">
+      <div class="panel">
+        <p class="eyebrow">TAKE A BREATH</p>
+        <h2 class="title small">PAUSED</h2>
+        <button id="btnResume" class="btn primary" type="button">RESUME</button>
+        <button id="btnRestart" class="btn ghost" type="button">RESTART</button>
+        <button id="btnSettingsPause" class="btn ghost" type="button">SETTINGS</button>
+        <button id="btnQuit" class="btn ghost" type="button">QUIT TO MENU</button>
+      </div>
+    </section>
+
+    <!-- Store -->
+    <section id="screen-store" class="overlay sub" aria-label="Store">
+      <div class="sheet">
+        <header class="sheet-head">
+          <button id="btnStoreBack" class="back-btn" type="button" aria-label="Back to menu">‹ MENU</button>
+          <div class="sheet-heading">
+            <h2 class="sheet-title">STORE</h2>
+            <span id="storeProgress" class="store-progress" title="Items collected">0 / 80</span>
+          </div>
+          <span class="credits-pill" title="Credits"><i class="gem"></i><strong id="creditsStore">0</strong></span>
+        </header>
+        <div class="tabs" role="tablist" aria-label="Store categories">
+          <button class="tab active" data-tab="skins" role="tab" aria-selected="true" type="button">SHIPS</button>
+          <button class="tab" data-tab="trails" role="tab" aria-selected="false" type="button">TRAILS</button>
+          <button class="tab" data-tab="arenas" role="tab" aria-selected="false" type="button">ARENAS</button>
+          <button class="tab" data-tab="boosts" role="tab" aria-selected="false" type="button">BOOSTS</button>
+        </div>
+        <div id="storeList" class="sheet-scroll store-list" role="tabpanel"></div>
+        <p id="storeToast" class="store-toast" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="screen-settings" class="overlay sub" aria-label="Settings">
+      <div class="sheet">
+        <header class="sheet-head">
+          <button id="btnSettingsBack" class="back-btn" type="button" aria-label="Back">‹ BACK</button>
+          <h2 class="sheet-title">SETTINGS</h2>
+          <span class="head-spacer"></span>
+        </header>
+        <div class="sheet-scroll">
+          <section class="group">
+            <h3 class="group-title">SOUND</h3>
+            <div class="row">
+              <div class="row-head"><label class="row-label" for="setMaster">Master volume</label><output class="row-val" id="valMaster" for="setMaster">80%</output></div>
+              <input class="slider" id="setMaster" type="range" min="0" max="100" step="1" value="80" aria-label="Master volume">
+            </div>
+            <div class="row">
+              <div class="row-head"><label class="row-label" for="setMusic">Music</label><output class="row-val" id="valMusic" for="setMusic">70%</output></div>
+              <input class="slider" id="setMusic" type="range" min="0" max="100" step="1" value="70" aria-label="Music volume">
+            </div>
+            <div class="row">
+              <div class="row-head"><label class="row-label" for="setSfx">Sound effects</label><output class="row-val" id="valSfx" for="setSfx">85%</output></div>
+              <input class="slider" id="setSfx" type="range" min="0" max="100" step="1" value="85" aria-label="Sound effects volume">
+            </div>
+            <div class="row inline">
+              <span class="row-label" id="lblMuted">Mute all sound</span>
+              <button id="setMuted" class="switch" role="switch" aria-checked="false" aria-labelledby="lblMuted" type="button"><span></span></button>
+            </div>
+            <button id="btnTestSfx" class="chip-btn block" type="button">TEST SOUND</button>
+          </section>
+
+          <section class="group">
+            <h3 class="group-title">GAMEPLAY &amp; FEEL</h3>
+            <div class="row inline">
+              <span class="row-label" id="lblShake">Screen shake</span>
+              <button id="setShake" class="switch" role="switch" aria-checked="true" aria-labelledby="lblShake" type="button"><span></span></button>
+            </div>
+            <div class="row inline">
+              <div>
+                <span class="row-label" id="lblHaptics">Haptics</span>
+                <p class="hint">Vibrate on crashes, shield hits and purchases.</p>
+              </div>
+              <button id="setHaptics" class="switch" role="switch" aria-checked="true" aria-labelledby="lblHaptics" type="button"><span></span></button>
+            </div>
+            <div class="row">
+              <span class="row-label" id="lblQuality">Graphics quality</span>
+              <div class="seg" role="group" aria-labelledby="lblQuality">
+                <button class="seg-btn" data-q="auto" type="button">Auto</button>
+                <button class="seg-btn" data-q="low" type="button">Smooth</button>
+                <button class="seg-btn" data-q="high" type="button">Ultra</button>
+              </div>
+              <p class="hint" id="qualityHint">Auto lowers resolution automatically if the frame rate drops.</p>
+            </div>
+            <div class="row inline">
+              <div>
+                <span class="row-label" id="lblFlash">Reduce screen flash</span>
+                <p class="hint">Softer hit and crash flashes for sensitive eyes.</p>
+              </div>
+              <button id="setFlash" class="switch" role="switch" aria-checked="false" aria-labelledby="lblFlash" type="button"><span></span></button>
+            </div>
+            <div class="row inline">
+              <div>
+                <span class="row-label" id="lblAutoPause">Auto-pause</span>
+                <p class="hint">Pause the run automatically when you switch apps or leave the game.</p>
+              </div>
+              <button id="setAutoPause" class="switch" role="switch" aria-checked="true" aria-labelledby="lblAutoPause" type="button"><span></span></button>
+            </div>
+          </section>
+
+          <section class="group">
+            <h3 class="group-title">HUD</h3>
+            <div class="row inline">
+              <div>
+                <span class="row-label" id="lblShowFps">FPS counter</span>
+                <p class="hint">Show live frames per second while playing.</p>
+              </div>
+              <button id="setShowFps" class="switch" role="switch" aria-checked="true" aria-labelledby="lblShowFps" type="button"><span></span></button>
+            </div>
+            <div class="row inline">
+              <div>
+                <span class="row-label" id="lblShowCoins">Coins collected</span>
+                <p class="hint">Show coins collected and credits earned during a run (top right), next to the live shot style.</p>
+              </div>
+              <button id="setShowCoins" class="switch" role="switch" aria-checked="true" aria-labelledby="lblShowCoins" type="button"><span></span></button>
+            </div>
+          </section>
+
+          <section class="group">
+            <h3 class="group-title">DATA</h3>
+            <div class="row inline">
+              <div>
+                <span class="row-label">Reset progress</span>
+                <p class="hint">Erases best score, credits, ships, trails, arenas, armed boosts and resets all settings.</p>
+              </div>
+              <button id="btnReset" class="chip-btn danger" type="button">RESET</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
