@@ -23,16 +23,6 @@ A fast, one-finger neon arcade dodger — playable in the browser, installable a
 
 ---
 
-## Screenshots
-
-<p align="center">
-  <img src="preview/02-game.png" width="270" alt="Neon Dodge gameplay" />
-  <img src="preview/07-overdrive.png" width="270" alt="Neon Dodge Overdrive banner" />
-  <img src="preview/08-game-over.png" width="270" alt="Neon Dodge game over screen" />
-</p>
-
----
-
 ## What is Neon Dodge?
 
 Neon Dodge is a complete, dependency-free arcade game built with **HTML5 Canvas and vanilla JavaScript**, wrapped as a native Android app with **Capacitor 7**.
