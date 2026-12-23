@@ -15,7 +15,7 @@ A fast, one-finger neon arcade dodger — playable in the browser, installable a
 [![PWA](https://img.shields.io/badge/PWA-Offline-5A0FC8)](#host-the-web-version)
 [![No Ads](https://img.shields.io/badge/Ads-None-ff3d86)](#privacy)
 
-[**Play in browser**](https://your-domain.com) · [**Download APK**](../../releases/latest) · [**Report a bug**](../../issues)
+[**Play in browser**](http://neondodge.gamer.free/) · [**Download APK**](https://drive.google.com/file/d/1MeKodnGZ9m3KC32c9dYJ2R2VP-JvZF8_/view?usp=sharing)) · [**Report a bug**](../../issues)
 
 <!-- Replace the Play link with your hosted website URL and publish an APK in GitHub Releases. -->
 
