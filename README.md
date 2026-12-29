@@ -13,7 +13,7 @@ A fast, one-finger neon arcade dodger — playable in the browser, installable a
 [![PWA](https://img.shields.io/badge/PWA-Offline-5A0FC8)](#host-the-web-version)
 [![No Ads](https://img.shields.io/badge/Ads-None-ff3d86)](#privacy)
 
-[**Play in browser**](http://neondodge.gamer.free/) · [**Download APK**](https://drive.google.com/file/d/1MeKodnGZ9m3KC32c9dYJ2R2VP-JvZF8_/view?usp=sharing)) · [**Report a bug**](../../issues)
+[**Play in browser**](http://neondodge.gamer.free/) · [**Download APK**](https://drive.google.com/file/d/1MeKodnGZ9m3KC32c9dYJ2R2VP-JvZF8_/view?usp=sharing)
 
 <!-- Replace the Play link with your hosted website URL and publish an APK in GitHub Releases. -->
 
@@ -234,7 +234,7 @@ After changing `www/`, rebuild the web files and/or APK with the commands above.
 
 Built by **Muhammad Abdullah**.
 
-- GitHub: [@your-username](https://github.com/abdullahhbuildds)
+- GitHub: [@abdullahhbuildds](https://github.com/abdullahhbuildds)
 - Email: abdullahbz8899@gmail.com
 
 <!-- Replace the placeholders above with your real links. -->
