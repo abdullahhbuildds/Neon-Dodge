@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="www/icons/icon-512.png" width="128" alt="Neon Dodge icon" />
-
 # NEON DODGE
 
 **Drag. Dodge. Auto-fire. Survive the neon storm.**
